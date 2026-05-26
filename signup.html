@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daftar — ArusDuit</title>
+    <meta name="description" content="Buat akun ArusDuit gratis untuk mulai mengelola cashflow pribadi Anda." />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <div class="auth-wrapper">
+      <!-- Left: Hero Panel -->
+      <div class="auth-hero">
+        <div class="auth-hero-content">
+          <img class="auth-hero-logo" src="ArusDuit logo.png" alt="Logo ArusDuit" />
+          <h1>ArusDuit</h1>
+          <p class="tagline">Pantau arus. Kendalikan keuangan.</p>
+          <ul class="features-list">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4 12 14.01l-3-3" /></svg>
+              Gratis tanpa batas waktu
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4 12 14.01l-3-3" /></svg>
+              Data terenkripsi dan aman
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4 12 14.01l-3-3" /></svg>
+              Akses dari mana saja
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4 12 14.01l-3-3" /></svg>
+              Kategori & budget fleksibel
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: Sign Up Form -->
+      <div class="auth-form-panel">
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h2>Buat akun baru</h2>
+            <p>Mulai kelola keuangan Anda dengan ArusDuit — gratis!</p>
+          </div>
+
+          <div class="auth-message" id="authMessage" role="alert"></div>
+
+          <form id="signupForm" novalidate>
+            <div class="form-group" id="nameGroup">
+              <label for="signupName">Nama lengkap</label>
+              <div class="input-wrapper">
+                <input
+                  id="signupName"
+                  type="text"
+                  placeholder="Masukkan nama lengkap"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <p class="field-error" id="nameError">Nama lengkap wajib diisi.</p>
+            </div>
+
+            <div class="form-group" id="emailGroup">
+              <label for="signupEmail">Email</label>
+              <div class="input-wrapper">
+                <input
+                  id="signupEmail"
+                  type="email"
+                  placeholder="nama@email.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <p class="field-error" id="emailError">Masukkan alamat email yang valid.</p>
+            </div>
+
+            <div class="form-group" id="passwordGroup">
+              <label for="signupPassword">Password</label>
+              <div class="input-wrapper">
+                <input
+                  id="signupPassword"
+                  type="password"
+                  placeholder="Minimal 8 karakter"
+                  autocomplete="new-password"
+                  class="has-toggle"
+                  required
+                  minlength="8"
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  aria-label="Tampilkan password"
+                  data-toggle-password="signupPassword"
+                >
+                  <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true" style="display:none">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                    <path d="m1 1 22 22" />
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                  </svg>
+                </button>
+              </div>
+              <div class="password-strength" id="passwordStrength" style="display:none">
+                <div class="strength-bar">
+                  <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <p class="strength-text" id="strengthText"></p>
+              </div>
+              <p class="field-error" id="passwordError">Password minimal 8 karakter.</p>
+            </div>
+
+            <div class="form-group" id="confirmGroup">
+              <label for="signupConfirm">Konfirmasi password</label>
+              <div class="input-wrapper">
+                <input
+                  id="signupConfirm"
+                  type="password"
+                  placeholder="Ulangi password"
+                  autocomplete="new-password"
+                  class="has-toggle"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  aria-label="Tampilkan password"
+                  data-toggle-password="signupConfirm"
+                >
+                  <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true" style="display:none">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                    <path d="m1 1 22 22" />
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                  </svg>
+                </button>
+              </div>
+              <p class="field-error" id="confirmError">Password tidak cocok.</p>
+            </div>
+
+            <button class="auth-button" type="submit" id="signupButton">
+              <span>Buat Akun</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <div class="spinner"></div>
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Sudah punya akun? <a href="signin.html">Masuk di sini</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

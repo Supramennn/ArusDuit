@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArusDuit - Pantau arus, kendalikan keuangan</title>
+    <meta
+      name="description"
+      content="ArusDuit adalah website cashflow pribadi untuk mencatat pemasukan, pengeluaran, budget, dan laporan bulanan."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar" aria-label="Navigasi utama">
+      <a class="brand" href="#dashboard" aria-label="ArusDuit">
+        <img src="ArusDuit logo.png" alt="Logo ArusDuit" />
+        <span>ArusDuit</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Menu">
+        <button class="nav-link is-active" type="button" data-target="#dashboard">Dashboard</button>
+        <button class="nav-link" type="button" data-target="#transaksi">Transaksi</button>
+        <button class="nav-link" type="button" data-target="#budget">Budget</button>
+        <button class="nav-link" type="button" data-target="#laporan">Laporan</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-button" id="resetDemo" type="button" aria-label="Reset data demo" title="Reset data demo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+            <path d="M20 4v5h-5" />
+          </svg>
+        </button>
+        <button class="account-pill" type="button" data-target="#transaksi">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Tambah</span>
+        </button>
+        <div class="user-menu">
+          <button class="user-pill" type="button" id="userMenuToggle" aria-label="Menu akun">
+            <span class="user-avatar" id="userAvatar">U</span>
+            <span id="userDisplayName">User</span>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="dropdown-header">
+              <strong id="dropdownName">User</strong>
+              <small id="dropdownEmail">user@email.com</small>
+            </div>
+            <button class="dropdown-item text-danger" type="button" id="logoutButton">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal-card">
+        <h3>Hapus Transaksi</h3>
+        <p id="deleteModalMessage">Yakin ingin menghapus transaksi ini?</p>
+        <div class="modal-actions">
+          <button class="button button-secondary-light" type="button" id="deleteCancel">Batal</button>
+          <button class="button button-danger" type="button" id="deleteConfirm">Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="chapter chapter-dark hero" id="dashboard">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <img class="hero-logo" src="ArusDuit logo.png" alt="Logo ArusDuit" />
+            <p class="eyebrow">Website cashflow pribadi</p>
+            <h1>ArusDuit</h1>
+            <p class="lead">Pantau arus. Kendalikan keuangan.</p>
+            <p class="body-copy">
+              Catat pemasukan dan pengeluaran, lihat saldo berjalan, pantau budget kategori,
+              lalu ekspor laporan bulanan tanpa menyusun tabel ulang.
+            </p>
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-target="#transaksi">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+                Tambah Transaksi
+              </button>
+              <button class="button button-secondary-dark" type="button" data-target="#laporan">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 19V5" />
+                  <path d="M4 19h16" />
+                  <path d="m8 15 3-4 3 2 4-7" />
+                </svg>
+                Lihat Laporan
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-dashboard" aria-label="Ringkasan dashboard">
+            <div class="summary-grid">
+              <article class="metric-card">
+                <span>Pemasukan bulan ini</span>
+                <strong id="heroIncome">Rp 0</strong>
+              </article>
+              <article class="metric-card">
+                <span>Pengeluaran bulan ini</span>
+                <strong id="heroExpense">Rp 0</strong>
+              </article>
+              <article class="metric-card metric-card-balance">
+                <span>Saldo akhir</span>
+                <strong id="heroBalance">Rp 0</strong>
+              </article>
+              <article class="metric-card">
+                <span>Jumlah transaksi</span>
+                <strong id="heroCount">0</strong>
+              </article>
+            </div>
+            <div class="chart-panel">
+              <div class="panel-heading">
+                <h2>Arus Bulanan</h2>
+                <input id="monthFilter" type="month" aria-label="Pilih bulan laporan" />
+              </div>
+              <canvas id="flowChart" width="720" height="320" aria-label="Grafik pemasukan dan pengeluaran"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-light workspace" id="transaksi">
+        <div class="section-heading">
+          <p class="eyebrow">Input harian</p>
+          <h2>Transaksi dan saldo berjalan</h2>
+          <p>
+            Data transaksi langsung memperbarui ringkasan, daftar terbaru, status budget,
+            dan laporan bulan berjalan.
+          </p>
+        </div>
+
+        <div class="transaction-layout">
+          <form class="tool-panel transaction-form" id="transactionForm">
+            <div class="panel-heading">
+              <h3 id="transactionFormTitle">Tambah Transaksi</h3>
+              <button class="icon-button icon-button-light is-hidden" id="cancelEdit" type="button" aria-label="Batal edit" title="Batal edit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <input type="hidden" id="editId" />
+
+            <div class="form-grid">
+              <label>
+                <span>Tanggal</span>
+                <input id="transactionDate" type="date" required />
+              </label>
+              <label>
+                <span>Tipe</span>
+                <select id="transactionType" required>
+                  <option value="income">Pemasukan</option>
+                  <option value="expense">Pengeluaran</option>
+                </select>
+              </label>
+              <label>
+                <span>Kategori</span>
+                <select id="transactionCategory" required></select>
+              </label>
+              <label>
+                <span>Nominal</span>
+                <input id="transactionAmount" inputmode="numeric" placeholder="Rp 0" required />
+              </label>
+              <label>
+                <span>Deskripsi</span>
+                <input id="transactionDescription" type="text" placeholder="Contoh: Gaji Bersih" required />
+              </label>
+              <label>
+                <span>Metode</span>
+                <select id="paymentMethod" required>
+                  <option>Transfer</option>
+                  <option>Cash</option>
+                  <option>E-wallet</option>
+                  <option>Kartu Debit</option>
+                  <option>Kartu Kredit</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>Catatan</span>
+              <textarea id="transactionNote" rows="3" placeholder="Opsional"></textarea>
+            </label>
+
+            <p class="form-message" id="transactionMessage" role="status"></p>
+
+            <button class="button button-primary full-width" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" />
+                <path d="M17 21v-8H7v8" />
+                <path d="M7 3v5h8" />
+              </svg>
+              Simpan Transaksi
+            </button>
+          </form>
+
+          <div class="records-area">
+            <div class="filter-strip" aria-label="Filter transaksi">
+              <button class="filter-pill is-active" type="button" data-filter-type="all">Semua</button>
+              <button class="filter-pill" type="button" data-filter-type="income">Pemasukan</button>
+              <button class="filter-pill" type="button" data-filter-type="expense">Pengeluaran</button>
+              <select id="categoryFilter" aria-label="Filter kategori">
+                <option value="all">Semua kategori</option>
+              </select>
+              <input id="searchFilter" type="search" placeholder="Cari transaksi" aria-label="Cari transaksi" />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Kategori</th>
+                    <th>Deskripsi</th>
+                    <th>Tipe</th>
+                    <th>Nominal</th>
+                    <th>Saldo</th>
+                    <th class="table-actions">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-dark budget-section" id="budget">
+        <div class="section-heading section-heading-dark">
+          <p class="eyebrow">Kategori dan anggaran</p>
+          <h2>Budget per kategori</h2>
+          <p>
+            Pantau kategori yang aman, hampir habis, dan lewat batas berdasarkan transaksi bulan terpilih.
+          </p>
+        </div>
+
+        <div class="budget-grid">
+          <form class="tool-panel tool-panel-dark" id="categoryForm">
+            <div class="panel-heading">
+              <h3>Kategori</h3>
+            </div>
+            <div class="form-grid">
+              <label>
+                <span>Nama kategori</span>
+                <input id="categoryName" type="text" placeholder="Contoh: Transportasi" required />
+              </label>
+              <label>
+                <span>Tipe</span>
+                <select id="categoryType">
+                  <option value="expense">Pengeluaran</option>
+                  <option value="income">Pemasukan</option>
+                </select>
+              </label>
+              <label>
+                <span>Warna</span>
+                <input id="categoryColor" type="color" value="#00b894" />
+              </label>
+            </div>
+            <button class="button button-secondary-dark full-width" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              Tambah Kategori
+            </button>
+            <div class="category-list" id="categoryList"></div>
+          </form>
+
+          <form class="tool-panel tool-panel-dark" id="budgetForm">
+            <div class="panel-heading">
+              <h3>Atur Budget</h3>
+            </div>
+            <div class="form-grid">
+              <label>
+                <span>Kategori</span>
+                <select id="budgetCategory"></select>
+              </label>
+              <label>
+                <span>Nominal budget</span>
+                <input id="budgetAmount" inputmode="numeric" placeholder="Rp 0" required />
+              </label>
+            </div>
+            <button class="button button-primary full-width" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19V5" />
+                <path d="M4 19h16" />
+                <path d="m8 15 3-4 3 2 4-7" />
+              </svg>
+              Simpan Budget
+            </button>
+          </form>
+
+          <div class="budget-board" id="budgetRows"></div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-light report-section" id="laporan">
+        <div class="section-heading">
+          <p class="eyebrow">Laporan bulanan</p>
+          <h2>Ringkasan siap export</h2>
+          <p>
+            Laporan berisi pemasukan, pengeluaran, saldo akhir, transaksi, dan breakdown kategori.
+          </p>
+        </div>
+
+        <div class="report-grid">
+          <div class="report-summary">
+            <article class="report-card">
+              <span>Total Pemasukan</span>
+              <strong id="reportIncome">Rp 0</strong>
+            </article>
+            <article class="report-card">
+              <span>Total Pengeluaran</span>
+              <strong id="reportExpense">Rp 0</strong>
+            </article>
+            <article class="report-card">
+              <span>Saldo Akhir</span>
+              <strong id="reportBalance">Rp 0</strong>
+            </article>
+            <article class="report-card">
+              <span>Rasio Pengeluaran</span>
+              <strong id="expenseRatio">0%</strong>
+            </article>
+          </div>
+
+          <div class="tool-panel">
+            <div class="panel-heading">
+              <h3>Breakdown Pengeluaran</h3>
+              <div class="export-actions">
+                <button class="icon-button icon-button-light" id="printReport" type="button" aria-label="Cetak laporan" title="Cetak laporan">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 9V2h12v7" />
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <path d="M6 14h12v8H6z" />
+                  </svg>
+                </button>
+                <button class="icon-button icon-button-light" id="exportCsv" type="button" aria-label="Export CSV" title="Export CSV">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <path d="M7 10l5 5 5-5" />
+                    <path d="M12 15V3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="breakdown-list" id="breakdownList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-blue final-band">
+        <div>
+          <p class="eyebrow">ArusDuit</p>
+          <h2>Fondasi rapi untuk cashflow pribadi.</h2>
+        </div>
+        <button class="button button-on-blue" type="button" data-target="#transaksi">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          Catat Sekarang
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <img src="ArusDuit logo.png" alt="Logo ArusDuit" />
+      <span>ArusDuit</span>
+      <span class="footer-copy">&copy; 2026 ArusDuit. All rights reserved.</span>
+    </footer>
+
+    <script src="supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
